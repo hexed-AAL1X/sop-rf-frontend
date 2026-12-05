@@ -1,15 +1,9 @@
 import type { NextConfig } from "next";
 
-const API_URL = process.env.API_URL || "http://127.0.0.1:8080";
-
 const nextConfig: NextConfig = {
-  async rewrites() {
-    return [
-      { source: "/api/:path*", destination: `${API_URL}/api/:path*` },
-      { source: "/health", destination: `${API_URL}/health` },
-      { source: "/ws", destination: `${API_URL}/ws` },
-    ];
-  },
+  // /api y /health se proxifican en route handlers (src/app/api, src/app/health)
+  // para poder saltar el interstitial de Pinggy (User-Agent + X-Pinggy-No-Screen).
+  // No uses rewrites a API_URL aquí: reenvían el UA del browser y Pinggy free bloquea.
 };
 
 export default nextConfig;
