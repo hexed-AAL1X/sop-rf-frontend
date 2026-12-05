@@ -48,6 +48,8 @@ async function parse<T>(res: Response): Promise<T> {
 export function api(token: string | null) {
   const headers = (extra?: HeadersInit): HeadersInit => ({
     "Content-Type": "application/json",
+    // Pinggy free muestra interstitial en el browser; este header lo salta.
+    "X-Pinggy-No-Screen": "1",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...extra,
   });
